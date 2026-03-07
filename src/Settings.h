@@ -1,0 +1,16 @@
+#pragma once
+#include <Arduino.h>
+#include <Preferences.h>
+
+class Settings {
+public:
+    void begin();
+    bool hasWifiConfig();
+    String getSSID();
+    String getPassword();
+    void setWifi(const String& ssid, const String& password);
+    void clearWifi();
+
+private:
+    Preferences _prefs;
+};
