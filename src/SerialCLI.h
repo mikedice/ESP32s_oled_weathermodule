@@ -12,7 +12,7 @@ public:
     void poll();
 
 private:
-    enum class State { MENU, SELECTING_AP, ENTERING_PASSWORD };
+    enum class State { MENU, SELECTING_AP, ENTERING_PASSWORD, ENTERING_ZIP };
 
     Adafruit_SSD1306& _display;
     Settings&         _settings;
@@ -32,6 +32,7 @@ private:
     void doScan();
     void handleAPChoice(const String& line);
     void handlePassword(const String& line);
+    void handleZip(const String& line);
     void printWifiStatus();
     bool connectWifi(const String& ssid, const String& password);
     void oledMessage(const String& line1, const String& line2 = "");

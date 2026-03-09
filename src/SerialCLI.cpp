@@ -36,6 +36,7 @@ void SerialCLI::handleLine(const String& line) {
         case State::MENU:              handleMenuChoice(line); break;
         case State::SELECTING_AP:      handleAPChoice(line);   break;
         case State::ENTERING_PASSWORD: handlePassword(line);   break;
+        case State::ENTERING_ZIP:      handleZip(line);        break;
     }
 }
 
@@ -44,6 +45,7 @@ void SerialCLI::printMenu() {
     Serial.println("=== Menu ===");
     Serial.println("[1] Configure Wi-Fi");
     Serial.println("[2] Wi-Fi status");
+    Serial.println("[3] Set weather zip code");
     Serial.print("> ");
 }
 
@@ -53,6 +55,10 @@ void SerialCLI::handleMenuChoice(const String& line) {
     } else if (line == "2") {
         printWifiStatus();
         printMenu();
+    } else if (line == "3") {
+        String cur = _settings.hasZipCode() ? _settings.getZipCode() : "(none)";
+        Serial.printf("Current zip: %s\nEnter new zip code: ", cur.c_str());
+        _state = State::ENTERING_ZIP;
     } else {
         Serial.println("Unknown option.");
         printMenu();
@@ -160,6 +166,17 @@ bool SerialCLI::connectWifi(const String& ssid, const String& password) {
     }
     delay(2000);
     return connected;
+}
+
+void SerialCLI::handleZip(const String& line) {
+    if (line.length() == 0) {
+        Serial.println("Cancelled.");
+    } else {
+        _settings.setZipCode(line);
+        Serial.printf("Zip code saved: %s\n", line.c_str());
+    }
+    _state = State::MENU;
+    printMenu();
 }
 
 void SerialCLI::printWifiStatus() {
