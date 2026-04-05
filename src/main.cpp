@@ -144,7 +144,7 @@ void fetchWeather() {
     client.setInsecure();
     HTTPClient http;
     String location = settings.hasZipCode() ? settings.getZipCode() : "";
-    http.begin(client, "https://wttr.in/" + location + "?format=%C|%t|%S|%s");
+    http.begin(client, "https://wttr.in/" + location + "?format=%C|%t|%S|%s&u");
     http.setTimeout(8000);
     int code = http.GET();
     if (code == 200) {
